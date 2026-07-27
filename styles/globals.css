@@ -240,6 +240,20 @@ html {
   align-items: center;
 }
 
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.footer-logo-image {
+  height: 38px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
 .footer-logo {
   font-size: large;
   cursor: pointer;
@@ -359,17 +373,47 @@ html {
 .search-results-title { font-size: 22px; margin-bottom: 20px; text-align: center; }
 .search-no-results { text-align: center; color: #555; font-size: 16px; margin-top: 40px; }
 
-.search-results-grid {
+/* --- See all books (under the homepage carousel) --- */
+.carousel-see-all-wrapper { display: flex; justify-content: center; margin-top: 6px; }
+
+.carousel-see-all {
+  display: inline-block;
+  padding: 10px 26px;
+  border: 1px solid #AC3737;
+  border-radius: 4px;
+  color: #AC3737;
+  background-color: transparent;
+  text-decoration: none;
+  font-size: 15px;
+  font-family: 'inknut antiqua', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-see-all:hover { background-color: #AC3737; color: #ffffff; }
+
+.all-books-count { text-align: center; color: #555; font-size: 14px; margin: 0 0 20px 0; }
+
+/* The search results and the browse-all grid are the same object, so they
+   share one set of declarations. .book-grid-* is used by <BookGrid>. */
+.search-results-grid,
+.book-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 15px;
 }
 
-.search-result-card { cursor: pointer; text-align: center; transition: transform 0.2s ease; }
-.search-result-card:hover { transform: translateY(-5px); }
-.search-result-cover-wrapper { position: relative; }
+.search-result-card,
+.book-grid-card { cursor: pointer; text-align: center; transition: transform 0.2s ease; }
+.search-result-card:hover,
+.book-grid-card:hover { transform: translateY(-5px); }
+.search-result-cover-wrapper,
+.book-grid-cover-wrapper { position: relative; }
 
-.search-result-cover {
+/* <BookGrid> uses real anchors, so undo the default link styling */
+.book-grid-card { display: block; color: inherit; text-decoration: none; }
+
+.search-result-cover,
+.book-grid-cover {
   width: 100%;
   height: auto;
   border-radius: 3px;
@@ -377,9 +421,11 @@ html {
   transition: box-shadow 0.2s ease;
 }
 
-.search-result-card:hover .search-result-cover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
+.search-result-card:hover .search-result-cover,
+.book-grid-card:hover .book-grid-cover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
 
-.search-result-badge {
+.search-result-badge,
+.book-grid-badge {
   position: absolute;
   top: 8px;
   left: 8px;
@@ -390,8 +436,10 @@ html {
   border-radius: 3px;
 }
 
-.search-result-book-title { margin: 8px 0 3px 0; font-size: 14px; }
-.search-result-author { margin: 0; font-size: 12px; color: #555; }
+.search-result-book-title,
+.book-grid-title { margin: 8px 0 3px 0; font-size: 14px; }
+.search-result-author,
+.book-grid-author { margin: 0; font-size: 12px; color: #555; }
 
 /* --- Cart Page --- */
 .cart-content-and-stretch {
@@ -669,9 +717,13 @@ html {
 
   .search-results-content { padding: 30px 20px; }
   .search-results-title { font-size: 28px; text-align: left; }
-  .search-results-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
-  .search-result-book-title { font-size: 16px; }
-  .search-result-author { font-size: 14px; }
+  .all-books-count { text-align: left; }
+  .search-results-grid,
+  .book-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+  .search-result-book-title,
+  .book-grid-title { font-size: 16px; }
+  .search-result-author,
+  .book-grid-author { font-size: 14px; }
 
   .shoppingCartTitle { text-align: left; font-size: 32px; }
   .shoppingCartColumnHeads { font-size: 16px; padding: 0; }
@@ -711,7 +763,8 @@ html {
   .category-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; }
   .category-title { font-size: 32px; }
 
-  .search-results-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; }
+  .search-results-grid,
+  .book-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 30px; }
   .search-results-title { font-size: 32px; }
 
   .book-page-container { max-width: 1000px; padding: 40px; gap: 40px; }
