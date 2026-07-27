@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: 'https://berestapress.com', priority: 1.0, changeFrequency: 'weekly' },
+    { url: 'https://berestapress.com/books', priority: 0.9, changeFrequency: 'weekly' },
     { url: 'https://berestapress.com/about', priority: 0.8, changeFrequency: 'monthly' },
     { url: 'https://berestapress.com/faq', priority: 0.6, changeFrequency: 'monthly' },
     ...bookUrls,

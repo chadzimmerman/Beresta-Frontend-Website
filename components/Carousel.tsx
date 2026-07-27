@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabaseClient';
 
-interface Book {
+export interface CarouselBook {
   id: number;
   slug: string;
   title: string;
@@ -15,13 +14,14 @@ interface Book {
 
 const CATEGORY_ORDER = ['japanese', 'russian', 'saints', 'philosophy'];
 
-function interleaveByCategory(books: Book[]): Book[] {
-  const buckets: Record<string, Book[]> = { japanese: [], russian: [], saints: [], philosophy: [] };
+function interleaveByCategory(books: CarouselBook[]): CarouselBook[] {
+  if (books.length === 0) return [];
+  const buckets: Record<string, CarouselBook[]> = { japanese: [], russian: [], saints: [], philosophy: [] };
   books.forEach((book) => {
     const cat = book.carousel_category ?? 'philosophy';
     (buckets[cat] ?? buckets['philosophy']).push(book);
   });
-  const result: Book[] = [];
+  const result: CarouselBook[] = [];
   const maxLen = Math.max(...CATEGORY_ORDER.map((cat) => buckets[cat].length));
   for (let i = 0; i < maxLen; i++) {
     CATEGORY_ORDER.forEach((cat) => {
@@ -38,25 +38,15 @@ function getVisibleCount(): number {
   return 2;
 }
 
-export default function Carousel() {
+export default function Carousel({ books: initialBooks }: { books: CarouselBook[] }) {
   const { t } = useTranslation() as { t: (key: string) => string };
-  const [books, setBooks] = useState<Book[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Memoized: a fresh array each render would retrigger the measure effect below
+  const books = useMemo(() => interleaveByCategory(initialBooks), [initialBooks]);
   const [itemWidth, setItemWidth] = useState(0);
   const [visibleCount, setVisibleCount] = useState(getVisibleCount());
   const [itemIndex, setItemIndex] = useState(visibleCount);
   const [animating, setAnimating] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    supabase
-      .from('books')
-      .select('id, slug, title, cover_photo, carousel_category')
-      .then(({ data, error }) => {
-        if (!error) setBooks(interleaveByCategory(data ?? []));
-        setLoading(false);
-      });
-  }, []);
 
   const measure = useCallback(() => {
     if (!containerRef.current) return;
@@ -102,7 +92,7 @@ export default function Carousel() {
     setAnimating(false);
   };
 
-  if (loading || books.length === 0) return null;
+  if (books.length === 0) return null;
 
   const clonesBefore = books.slice(-visibleCount);
   const clonesAfter = books.slice(0, visibleCount);
@@ -129,7 +119,10 @@ export default function Carousel() {
               <div
                 key={`${book.id}-${index}`}
                 style={{
-                  flex: `0 0 ${itemWidth}px`,
+                  // Falls back to a fraction of the row until the container is
+                  // measured, so the server-rendered HTML lays out correctly
+                  // instead of collapsing to zero width and then jumping
+                  flex: `0 0 ${itemWidth ? `${itemWidth}px` : `${100 / visibleCount}%`}`,
                   padding: '0 10px',
                   margin: '0',
                   boxSizing: 'border-box',
@@ -140,9 +133,13 @@ export default function Carousel() {
                   <img
                     src={book.cover_photo}
                     alt={book.title}
+                    loading={index < visibleCount * 2 ? 'eager' : 'lazy'}
+                    decoding="async"
                     style={{
                       width: '100%',
                       height: 'auto',
+                      aspectRatio: 'var(--book-page-ratio)',
+                      objectFit: 'contain',
                       borderRadius: '4px',
                       boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
                       display: 'block',
@@ -156,6 +153,11 @@ export default function Carousel() {
         <button className="arrow-button right" onClick={goNext} aria-label="Next">
           &#8250;
         </button>
+      </div>
+      <div className="carousel-see-all-wrapper">
+        <Link href="/books" className="carousel-see-all">
+          See all books
+        </Link>
       </div>
     </div>
   );
