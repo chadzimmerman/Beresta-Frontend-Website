@@ -12,7 +12,7 @@ export default function AboutPage() {
       <AltHeader />
       <div className="about-container">
         <img
-          src="/assets/chad-and-svetlana-photo.jpg"
+          src="/assets/chad-and-svetlana-photo-bw.webp"
           alt="Chad and Svetlana Zimmerman"
           className="about-cover-image"
         />
