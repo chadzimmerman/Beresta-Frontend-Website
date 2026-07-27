@@ -1,10 +1,11 @@
 'use client';
 
-import { useContext, useCallback, useEffect, useRef, useState } from 'react';
+import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import { supabase } from '@/lib/supabaseClient';
 import AltHeader from './AltHeader';
+import BookGallery from './BookGallery';
 import Footer from './Footer';
 import { CartContext } from './Providers';
 
@@ -37,28 +38,8 @@ export default function BookPageClient({ book }: { book: Book }) {
   const { t, i18n } = useTranslation() as { t: (key: string) => string; i18n: any };
   const isRu = i18n.language === 'ru';
   const { cart, setCart } = useContext(CartContext);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
   const [notifyEmail, setNotifyEmail] = useState('');
   const [notifySubmitted, setNotifySubmitted] = useState(false);
-  const touchStartX = useRef<number | null>(null);
-
-  const allImages = [book.cover_photo, ...(book.gallery_photos ?? [])];
-
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (!lightboxOpen) return;
-      if (e.key === 'Escape') setLightboxOpen(false);
-      if (e.key === 'ArrowRight') setLightboxIndex((i) => (i + 1) % allImages.length);
-      if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i - 1 + allImages.length) % allImages.length);
-    },
-    [lightboxOpen, allImages.length]
-  );
-
-  useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleKeyDown]);
 
   const handleNotify = async () => {
     if (!notifyEmail) return;
@@ -101,44 +82,16 @@ export default function BookPageClient({ book }: { book: Book }) {
     toast.success(`${book.title} added to cart!`);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent, total: number) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      setLightboxIndex((i) => diff > 0 ? (i + 1) % total : (i - 1 + total) % total);
-    }
-    touchStartX.current = null;
-  };
-
   return (
     <div style={styles.page}>
       <AltHeader />
       <div className="book-page-container" style={styles.container}>
-        <div style={styles.coverColumn}>
-          <img
-            className="book-cover-image"
-            src={book.cover_photo}
-            alt={book.title}
-            style={styles.cover}
-            onClick={() => { setLightboxIndex(0); setLightboxOpen(true); }}
+        <div className="book-gallery-column" style={styles.coverColumn}>
+          <BookGallery
+            title={book.title}
+            cover={book.cover_photo}
+            gallery={book.gallery_photos}
           />
-          {(book.gallery_photos ?? []).length > 0 && (
-            <div style={styles.thumbnailStrip}>
-              {allImages.map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt={`View ${i + 1}`}
-                  style={{ ...styles.thumbnail, outline: i === 0 ? '2px solid #AC3737' : '2px solid transparent' }}
-                  onClick={() => { setLightboxIndex(i); setLightboxOpen(true); }}
-                />
-              ))}
-            </div>
-          )}
         </div>
 
         <div className="book-right-column" style={styles.rightColumn}>
@@ -236,58 +189,6 @@ export default function BookPageClient({ book }: { book: Book }) {
         </div>
       </div>
 
-      {lightboxOpen && (
-        <div style={styles.lightboxOverlay} onClick={() => setLightboxOpen(false)}>
-          <div style={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
-            <button style={styles.lightboxClose} onClick={() => setLightboxOpen(false)}>✕</button>
-            <div
-              style={styles.lightboxMain}
-              onTouchStart={handleTouchStart}
-              onTouchEnd={(e) => handleTouchEnd(e, allImages.length)}
-            >
-              {allImages.length > 1 && (
-                <button
-                  style={styles.lightboxArrow}
-                  onClick={() => setLightboxIndex((i) => (i - 1 + allImages.length) % allImages.length)}
-                >
-                  &#8249;
-                </button>
-              )}
-              <img
-                src={allImages[lightboxIndex]}
-                alt={`${book.title} — view ${lightboxIndex + 1}`}
-                style={styles.lightboxImage}
-              />
-              {allImages.length > 1 && (
-                <button
-                  style={styles.lightboxArrow}
-                  onClick={() => setLightboxIndex((i) => (i + 1) % allImages.length)}
-                >
-                  &#8250;
-                </button>
-              )}
-            </div>
-            {allImages.length > 1 && (
-              <div style={styles.lightboxThumbs}>
-                {allImages.map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt={`Thumbnail ${i + 1}`}
-                    style={{
-                      ...styles.lightboxThumb,
-                      outline: i === lightboxIndex ? '2px solid #AC3737' : '2px solid transparent',
-                      opacity: i === lightboxIndex ? 1 : 0.55,
-                    }}
-                    onClick={() => setLightboxIndex(i)}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
       <Footer />
     </div>
   );
@@ -297,9 +198,6 @@ const styles: { [key: string]: React.CSSProperties } = {
   page: { display: 'flex', flexDirection: 'column', minHeight: '100vh' },
   container: { display: 'flex', gap: '20px', padding: '0 20px 20px 20px', maxWidth: '1000px', margin: '0 auto', flex: 1 },
   coverColumn: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', flexShrink: 0 },
-  cover: { maxWidth: '300px', width: '100%', height: 'auto', marginTop: 0, borderRadius: '4px', boxShadow: '0 8px 30px rgba(0,0,0,0.22)', cursor: 'zoom-in' },
-  thumbnailStrip: { display: 'flex', gap: '6px', flexWrap: 'wrap', maxWidth: '300px' },
-  thumbnail: { width: '60px', height: '78px', objectFit: 'cover', borderRadius: '3px', cursor: 'pointer', transition: 'opacity 0.15s' },
   rightColumn: { flex: 1, display: 'flex', flexDirection: 'column', gap: '15px', fontFamily: 'inherit', marginTop: 0 },
   titleSection: { margin: 0, paddingTop: 0 },
   title: { fontSize: '28px', margin: '0 0 10px 0', lineHeight: 1 },
@@ -320,14 +218,6 @@ const styles: { [key: string]: React.CSSProperties } = {
   notifyForm: { display: 'flex', gap: '10px', marginTop: '10px' },
   notifyInput: { flex: 1, padding: '10px', fontSize: '16px', border: '1px solid #ccc', borderRadius: '5px', fontFamily: 'inherit' },
   notifyButton: { backgroundColor: '#AC3737', color: 'white', padding: '10px 20px', fontSize: '16px', fontFamily: 'inherit', border: 'none', borderRadius: '5px', cursor: 'pointer' },
-  lightboxOverlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 },
-  lightboxContent: { position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', maxWidth: '90vw', maxHeight: '90vh' },
-  lightboxClose: { alignSelf: 'flex-end', background: 'none', border: 'none', color: 'white', fontSize: '28px', cursor: 'pointer', lineHeight: 1, padding: '4px 8px' },
-  lightboxMain: { display: 'flex', alignItems: 'center', gap: '12px' },
-  lightboxImage: { maxHeight: '70vh', maxWidth: '75vw', objectFit: 'contain', borderRadius: '4px', boxShadow: '0 8px 40px rgba(0,0,0,0.5)' },
-  lightboxArrow: { background: 'none', border: 'none', color: 'white', fontSize: '56px', lineHeight: 1, cursor: 'pointer', userSelect: 'none', padding: '0 8px', opacity: 0.8 },
-  lightboxThumbs: { display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' },
-  lightboxThumb: { width: '60px', height: '78px', objectFit: 'cover', borderRadius: '3px', cursor: 'pointer', transition: 'opacity 0.15s' },
   lowStockBadge: { color: '#AC3737', fontSize: '14px', fontWeight: 'bold', margin: '0 0 10px 0' },
   outOfStockBadge: { color: '#888', fontSize: '14px', fontStyle: 'italic', margin: '0 0 10px 0' },
 };

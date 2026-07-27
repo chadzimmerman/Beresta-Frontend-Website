@@ -520,6 +520,107 @@ html {
   text-align: left;
 }
 
+/* --- Book Gallery (cover + back cover + interior pages) --- */
+
+/* Every title is A4 or A5, and both are the same 1:root-2 proportion, so one
+   ratio fits all books. Cover, back cover and interior scans are fitted into
+   this fixed frame, which keeps the layout from jumping as views change. */
+:root {
+  --book-page-ratio: 0.7071;
+}
+
+.book-gallery-column {
+  width: 100%;
+  max-width: 250px;
+}
+
+.book-gallery-main {
+  width: 100%;
+  aspect-ratio: var(--book-page-ratio);
+}
+
+/* Absolutely positioned so the frame's height comes from the ratio alone and
+   is never nudged by the intrinsic size of whichever image is showing */
+.book-gallery-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+  cursor: zoom-in;
+}
+
+/* Arrows sit over the image and only appear on hover, hinting that
+   there is more than one view without cluttering the cover. */
+.book-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #2b2b2b;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+  padding-bottom: 4px;
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.18s ease, background-color 0.18s ease;
+  z-index: 2;
+}
+
+.book-gallery-arrow-left { left: 8px; }
+.book-gallery-arrow-right { right: 8px; }
+
+.book-gallery-main:hover .book-gallery-arrow,
+.book-gallery-arrow:focus-visible {
+  opacity: 1;
+}
+
+.book-gallery-arrow:hover { background-color: #ffffff; }
+
+.book-gallery-thumb:hover { opacity: 1 !important; }
+
+/* Sized so four thumbnails stay on one row inside the 250px mobile column */
+.book-gallery-thumbs { gap: 6px; }
+
+.book-gallery-thumb-image {
+  width: 50px;
+  aspect-ratio: var(--book-page-ratio);
+  object-fit: contain;
+  border-radius: 2px;
+  display: block;
+}
+
+/* The lightbox uses the same fixed proportion, so the arrows hold still
+   while stepping through the views */
+.book-gallery-lightbox-frame {
+  height: min(70vh, calc(75vw / var(--book-page-ratio)));
+  aspect-ratio: var(--book-page-ratio);
+}
+
+.book-gallery-lightbox-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Touch devices have no hover, so keep the arrows visible there */
+@media (hover: none) {
+  .book-gallery-arrow { opacity: 0.9; }
+}
+
 /* --- Media Queries --- */
 
 @media (max-width: 767px) {
@@ -583,6 +684,9 @@ html {
 
   .book-page-container { flex-direction: row; align-items: flex-start; gap: 30px; padding: 40px 30px; }
   .book-cover-image { width: auto; max-width: 300px; }
+  .book-gallery-column { max-width: 300px; }
+  .book-gallery-thumbs { gap: 8px; }
+  .book-gallery-thumb-image { width: 60px; }
   .book-right-column { flex: 1; padding-top: 0; }
 }
 
@@ -612,4 +716,5 @@ html {
 
   .book-page-container { max-width: 1000px; padding: 40px; gap: 40px; }
   .book-cover-image { max-width: 350px; }
+  .book-gallery-column { max-width: 350px; }
 }
