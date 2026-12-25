@@ -9,6 +9,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * (conventionally the back cover, then one or two interior pages).
  * With a single image this renders as a plain cover: no arrows, no
  * thumbnail strip, only the click-to-enlarge lightbox.
+ *
+ * A gallery image that fails to load is dropped, so a missing file never
+ * shows as a broken thumbnail. The cover always stays.
  */
 
 interface BookGalleryProps {
@@ -25,10 +28,20 @@ function labelFor(index: number, total: number, title: string) {
 }
 
 export default function BookGallery({ title, cover, gallery }: BookGalleryProps) {
-  const images = [cover, ...(gallery ?? [])].filter(Boolean);
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
+  const images = [cover, ...(gallery ?? []).filter((src) => src && !failed.has(src))].filter(Boolean);
   const hasMultiple = images.length > 1;
 
   const [index, setIndex] = useState(0);
+  const current = Math.min(index, images.length - 1);
+
+  const markFailed = useCallback(
+    (src: string) => {
+      if (src === cover) return;
+      setFailed((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
+    },
+    [cover]
+  );
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
@@ -83,11 +96,11 @@ export default function BookGallery({ title, cover, gallery }: BookGalleryProps)
           onClick={() => setIndex(i)}
           style={{
             ...styles.thumbButton,
-            borderColor: i === index ? '#AC3737' : 'transparent',
-            opacity: i === index ? 1 : 0.6,
+            borderColor: i === current ? '#AC3737' : 'transparent',
+            opacity: i === current ? 1 : 0.6,
           }}
         >
-          <img className="book-gallery-thumb-image" src={src} alt="" />
+          <img className="book-gallery-thumb-image" src={src} alt="" onError={() => markFailed(src)} />
         </button>
       ))}
     </div>
@@ -103,8 +116,9 @@ export default function BookGallery({ title, cover, gallery }: BookGalleryProps)
       >
         <img
           className="book-gallery-image"
-          src={images[index]}
-          alt={labelFor(index, images.length, title)}
+          src={images[current]}
+          onError={() => markFailed(images[current])}
+          alt={labelFor(current, images.length, title)}
           onClick={() => setLightboxOpen(true)}
         />
 
@@ -161,8 +175,9 @@ export default function BookGallery({ title, cover, gallery }: BookGalleryProps)
               <div className="book-gallery-lightbox-frame">
                 <img
                   className="book-gallery-lightbox-image"
-                  src={images[index]}
-                  alt={labelFor(index, images.length, title)}
+                  src={images[current]}
+                  onError={() => markFailed(images[current])}
+                  alt={labelFor(current, images.length, title)}
                 />
               </div>
               {hasMultiple && (
