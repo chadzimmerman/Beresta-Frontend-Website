@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import '@/lib/i18n';
 import '@/styles/book-details.css';
 import MailingList from './MailingList';
+import { findAuthor, splitNames } from '@/lib/authors';
 
 export interface BookDetailsBook {
   title: string;
@@ -58,9 +59,27 @@ export default function BookDetails({ book, related }: BookDetailsProps) {
     if (text) rows.push({ label, value: text });
   };
 
-  addText(t('bookDetails.author'), book.authors);
-  addText(t('bookDetails.translator'), book.translators);
-  addText(t('bookDetails.illustrator'), book.illustrators);
+  // Names that match a known author link to that author's page; others stay plain text
+  const addPeople = (label: string, value: string | null | undefined) => {
+    const names = splitNames(value);
+    if (names.length === 0) return;
+    rows.push({
+      label,
+      value: names.map((name, i) => {
+        const author = findAuthor(name);
+        return (
+          <Fragment key={`${name}-${i}`}>
+            {i > 0 && ', '}
+            {author ? <Link href={`/author/${author.slug}`}>{name}</Link> : name}
+          </Fragment>
+        );
+      }),
+    });
+  };
+
+  addPeople(t('bookDetails.author'), book.authors);
+  addPeople(t('bookDetails.translator'), book.translators);
+  addPeople(t('bookDetails.illustrator'), book.illustrators);
   addText(t('bookDetails.originalLanguage'), book.original_language);
   addText(t('bookDetails.translationLanguage'), book.translation_language);
   if (book.publication_date) {

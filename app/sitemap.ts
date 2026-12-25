@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { MetadataRoute } from 'next';
+import { AUTHORS } from '@/lib/authors';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = createClient(
@@ -39,6 +40,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://berestapress.com/books', priority: 0.9, changeFrequency: 'weekly' },
     { url: 'https://berestapress.com/about', priority: 0.8, changeFrequency: 'monthly' },
     { url: 'https://berestapress.com/faq', priority: 0.6, changeFrequency: 'monthly' },
+    ...AUTHORS.map((author) => ({
+      url: `https://berestapress.com/author/${author.slug}`,
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+    })),
     ...bookUrls,
     ...categoryUrls,
   ];

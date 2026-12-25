@@ -12,13 +12,12 @@
     "aboutUs": {
       "title": "About Us",
       "description": "Beresta Literary Press was founded in 2020 as a passion project by husband-and-wife team Chad and Svetlana Zimmerman, dedicated to bridging cultures through language and storytelling. As authors, translators, illustrators, and publishers, we create unique works that celebrate the richness of diverse traditions. With Svetlana’s roots in Russia and Chad’s deep connection to Japan, we bring together our experiences to craft original stories, translate previously untranslated works, and develop educational materials that make cultural learning accessible to all ages. Our mission is to share the values, wisdom, and beauty of these cultures with a modern audience, fostering a deeper appreciation for the stories that shape us.",
-      "mainTitle": "Chad and Svetlana Zimmerman",
+      "mainTitle": "About Beresta Press",
       "ourJourneyTitle": "Our Journey",
-      "ourJourney": "Beresta Literary Press was born in the quiet hush of the 2020 lockdowns, a spark of magic in a time of uncertainty. What began as a simple desire—to share the beauty of language and culture—quickly transformed into something far greater. We uncovered forgotten fairytales, whispered from the past, and gave them new voices in English, Russian, and Japanese. Over the years, our little press has grown like an enchanted forest, branching into poetry, theology, philosophy, coloring books, children’s stories, and even language-learning guides. In 2024, our stories carried us to unexpected heights, making us best-selling authors. Yet, at its heart, Beresta remains what it has always been: a gateway to worlds unseen, where ancient words find new life, and every book is a spell cast in ink.",
-      "aboutChadTitle": "About Chad",
-      "aboutChad": "Chad spent nine years wandering the streets of Japan, not just learning the language but becoming a storyteller of its life and culture, sharing its wonders with millions on YouTube. His formal study of Japanese began at GenkiJACS in Fukuoka, and his love of language deepened from there — leading him to study Greek and theology at the American Lutheran Theological Seminary in Fort Wayne, Indiana, where he earned his Master of Divinity. These studies drew him deeper into theology, history, and philosophy. Then the world paused. In that stillness, he met his wife Svetlana, who opened a door to a world even more magical than he had imagined — Russian fairytales. Their strange beauty and haunting wonder captivated him, and together they embarked on their first translation: Marvelous Miracles and Somber Stories. That journey led him to study Russian at RUDN University in Moscow, and together they began publishing these works to open this remarkable door — the one that had so inspired them — to as many people as possible.",
-      "aboutSvetlanaTitle": "About Svetlana",
-      "aboutSvetlana": "Svetlana has been gifted with a natural talent for art and design since childhood, always drawn to notebooks and pens to express her creativity. A talented oil painter, her work carries the depth and warmth of the Russian artistic tradition. Her designs have been featured at the World Fair in Dubai, and her illustrations have graced the covers of bestselling books on Amazon. Her love for art and culture extends into translation and illustration of cultural works from her homeland and beyond, and through it all she continues to bridge worlds — bringing diverse stories and aesthetics to life."
+      "ourJourney": "Beresta Literary Press was born in the quiet hush of the 2020 lockdowns, a spark of magic in a time of uncertainty. What began as a simple desire to share the beauty of language and culture quickly transformed into something far greater. We uncovered forgotten fairytales, whispered from the past, and gave them new voices in English, Russian, and Japanese. Over the years, our little press has grown like an enchanted forest, branching into poetry, theology, philosophy, coloring books, children’s stories, and even language-learning guides. In 2024, our stories carried us to unexpected heights, making us best-selling authors. Yet, at its heart, Beresta remains what it has always been: a gateway to worlds unseen, where ancient words find new life, and every book is a spell cast in ink.",
+      "ourStoryTitle": "Who we are",
+      "peopleTitle": "The people behind the press",
+      "readMore": "Read more"
     },
     "contactUs": {
       "title": "Contact Us",
@@ -59,7 +58,7 @@
       "total": "Total",
       "checkoutWithStripe": "Checkout with Stripe"
     },
-      "successPage": {
+    "successPage": {
       "thankYou": "Thank you for your purchase!",
       "orderProcessed": "Your order has been successfully processed.",
       "nextSteps": "You will receive an email confirmation shortly."
@@ -68,21 +67,41 @@
       "purchaseOnAmazon": "Purchase on Amazon",
       "purchaseAutographedCopy": "Purchase Autographed Copy"
     },
-  "bookDetails": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "books": "Books",
-    "detailsTitle": "Details",
-    "relatedTitle": "More from Beresta Press",
-    "author": "Author(s)",
-    "translator": "Translator(s)",
-    "illustrator": "Illustrator(s)",
-    "originalLanguage": "Original language",
-    "translationLanguage": "Translation language",
-    "publicationDate": "Publication date",
-    "pages": "Pages",
-    "isbn": "ISBN",
-    "size": "Size",
-    "categories": "Categories"
-  }
+    "bookDetails": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "books": "Books",
+      "detailsTitle": "Details",
+      "relatedTitle": "More from Beresta Press",
+      "author": "Author(s)",
+      "translator": "Translator(s)",
+      "illustrator": "Illustrator(s)",
+      "originalLanguage": "Original language",
+      "translationLanguage": "Translation language",
+      "publicationDate": "Publication date",
+      "pages": "Pages",
+      "isbn": "ISBN",
+      "size": "Size",
+      "categories": "Categories"
+    },
+    "authors": {
+      "booksTitle": "Books",
+      "roles": {
+        "author": "Author",
+        "translator": "Translator",
+        "illustrator": "Illustrator"
+      },
+      "chad": {
+        "name": "Chad Zimmerman",
+        "role": "Author and translator",
+        "bio": "Chad spent nine years wandering the streets of Japan, not just learning the language but becoming a storyteller of its life and culture, sharing its wonders with millions on YouTube. His formal study of Japanese began at GenkiJACS in Fukuoka, and his love of language deepened from there, leading him to study Greek and theology at the American Lutheran Theological Seminary in Fort Wayne, Indiana, where he earned his Master of Divinity. These studies drew him deeper into theology, history, and philosophy. Then the world paused. In that stillness, he met his wife Svetlana, who opened a door to a world even more magical than he had imagined: Russian fairytales. Their strange beauty and haunting wonder captivated him, and together they embarked on their first translation: Marvelous Miracles and Somber Stories. That journey led him to study Russian at RUDN University in Moscow, and together they began publishing these works to open this remarkable door (the one that had so inspired them) to as many people as possible.",
+        "shortBio": "Chad spent nine years in Japan, holds a Master of Divinity, and translates Russian and Japanese works."
+      },
+      "svetlana": {
+        "name": "Svetlana Zimmerman",
+        "role": "Illustrator and author",
+        "bio": "Svetlana has been gifted with a natural talent for art and design since childhood, always drawn to notebooks and pens to express her creativity. A talented oil painter, her work carries the depth and warmth of the Russian artistic tradition. Her designs have been featured at the World Fair in Dubai, and her illustrations have graced the covers of bestselling books on Amazon. Her love for art and culture extends into translation and illustration of cultural works from her homeland and beyond, and through it all she continues to bridge worlds, bringing diverse stories and aesthetics to life.",
+        "shortBio": "Svetlana is an oil painter and illustrator whose designs were shown at the World Fair in Dubai."
+      }
+    }
 }
