@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Banner from '@/components/Banner';
 import Carousel, { type CarouselBook } from '@/components/Carousel';
@@ -15,6 +16,11 @@ export const revalidate = 3600;
 // The carousel is a shop window, not the catalog. Capping it keeps the
 // homepage payload flat as the catalog grows; /books has the rest.
 const CAROUSEL_LIMIT = 12;
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: 'https://berestapress.com' },
+};
 
 export default async function Home() {
   const supabase = createClient(

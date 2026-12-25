@@ -7,15 +7,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   );
 
-  const { data: books } = await supabase.from('books').select('slug');
+  // The books table has no updated_at column, so book URLs carry no lastModified.
+  const { data: books } = await supabase.from('books').select('slug, tags');
 
-  const bookUrls = (books ?? [])
-    .filter((book): book is { slug: string } => typeof book.slug === 'string' && book.slug.length > 0)
-    .map((book) => ({
-      url: `https://berestapress.com/book/${book.slug}`,
-      priority: 0.9,
-      changeFrequency: 'monthly' as const,
-    }));
+  const validBooks = (books ?? []).filter(
+    (book): book is { slug: string; tags: string[] | null } =>
+      typeof book.slug === 'string' && book.slug.length > 0
+  );
+
+  const bookUrls = validBooks.map((book) => ({
+    url: `https://berestapress.com/book/${book.slug}`,
+    priority: 0.9,
+    changeFrequency: 'monthly' as const,
+  }));
+
+  const tags = new Set<string>();
+  for (const book of validBooks) {
+    for (const tag of Array.isArray(book.tags) ? book.tags : []) {
+      if (typeof tag === 'string' && tag.trim().length > 0) tags.add(tag);
+    }
+  }
+
+  const categoryUrls = [...tags].sort().map((tag) => ({
+    url: `https://berestapress.com/category/${encodeURIComponent(tag)}`,
+    priority: 0.7,
+    changeFrequency: 'weekly' as const,
+  }));
 
   return [
     { url: 'https://berestapress.com', priority: 1.0, changeFrequency: 'weekly' },
@@ -23,5 +40,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://berestapress.com/about', priority: 0.8, changeFrequency: 'monthly' },
     { url: 'https://berestapress.com/faq', priority: 0.6, changeFrequency: 'monthly' },
     ...bookUrls,
+    ...categoryUrls,
   ];
 }

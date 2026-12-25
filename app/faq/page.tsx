@@ -137,10 +137,10 @@ export default function FAQPage() {
 
 const styles: { [key: string]: React.CSSProperties } = {
   container: { maxWidth: '760px', margin: '0 auto', padding: '40px 20px 60px', flex: 1 },
-  pageTitle: { fontSize: '32px', marginBottom: '10px', fontFamily: "'inknut antiqua', sans-serif" },
+  pageTitle: { fontSize: '32px', marginBottom: '10px', fontFamily: 'var(--font-inknut), sans-serif' },
   intro: { fontSize: '16px', color: '#555', marginBottom: '40px', lineHeight: '1.6' },
   section: { marginBottom: '36px' },
-  sectionTitle: { fontSize: '18px', color: '#AC3737', borderBottom: '1px solid #e0d6cc', paddingBottom: '8px', marginBottom: '12px', fontFamily: "'inknut antiqua', sans-serif" },
+  sectionTitle: { fontSize: '18px', color: '#AC3737', borderBottom: '1px solid #e0d6cc', paddingBottom: '8px', marginBottom: '12px', fontFamily: 'var(--font-inknut), sans-serif' },
   item: { borderBottom: '1px solid #f0ebe5' },
   question: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', padding: '14px 4px', fontSize: '15px', fontFamily: 'inherit', fontWeight: 'bold', cursor: 'pointer', textAlign: 'left', color: '#222', gap: '12px' },
   chevron: { fontSize: '20px', color: '#AC3737', flexShrink: 0, lineHeight: 1 },
