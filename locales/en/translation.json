@@ -67,5 +67,22 @@
     "bookPage": {
       "purchaseOnAmazon": "Purchase on Amazon",
       "purchaseAutographedCopy": "Purchase Autographed Copy"
-    }
+    },
+  "bookDetails": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "books": "Books",
+    "detailsTitle": "Details",
+    "relatedTitle": "More from Beresta Press",
+    "author": "Author(s)",
+    "translator": "Translator(s)",
+    "illustrator": "Illustrator(s)",
+    "originalLanguage": "Original language",
+    "translationLanguage": "Translation language",
+    "publicationDate": "Publication date",
+    "pages": "Pages",
+    "isbn": "ISBN",
+    "size": "Size",
+    "categories": "Categories"
   }
+}

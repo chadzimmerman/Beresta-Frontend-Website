@@ -67,5 +67,22 @@
   "bookPage": {
       "purchaseOnAmazon": "Купить на Amazon",
       "purchaseAutographedCopy": "Купить автографированную копию"
-    }
+    },
+  "bookDetails": {
+    "breadcrumb": "Навигация по сайту",
+    "home": "Главная",
+    "books": "Книги",
+    "detailsTitle": "Подробности",
+    "relatedTitle": "Ещё от издательства «Береста»",
+    "author": "Автор(ы)",
+    "translator": "Переводчик(и)",
+    "illustrator": "Иллюстратор(ы)",
+    "originalLanguage": "Язык оригинала",
+    "translationLanguage": "Язык перевода",
+    "publicationDate": "Дата публикации",
+    "pages": "Страниц",
+    "isbn": "ISBN",
+    "size": "Формат",
+    "categories": "Категории"
+  }
 }
