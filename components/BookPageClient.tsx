@@ -34,7 +34,15 @@ interface Book {
 const AMAZON_STORE =
   'https://www.amazon.com/stores/Chad-Michael-Zimmerman/author/B093YNBZX3?ref=sr_ntt_srch_lnk_3&qid=1759242462&sr=1-3&isDramIntegrated=true&shoppingPortalEnabled=true&ccs_id=c0969932-854f-468b-a234-26f687fa5ebd';
 
-export default function BookPageClient({ book }: { book: Book }) {
+export default function BookPageClient({
+  book,
+  breadcrumbs,
+  extra,
+}: {
+  book: Book;
+  breadcrumbs?: React.ReactNode;
+  extra?: React.ReactNode;
+}) {
   const { t, i18n } = useTranslation() as { t: (key: string) => string; i18n: any };
   const isRu = i18n.language === 'ru';
   const { cart, setCart } = useContext(CartContext);
@@ -85,6 +93,7 @@ export default function BookPageClient({ book }: { book: Book }) {
   return (
     <div style={styles.page}>
       <AltHeader />
+      {breadcrumbs}
       <div className="book-page-container" style={styles.container}>
         <div className="book-gallery-column" style={styles.coverColumn}>
           <BookGallery
@@ -189,6 +198,7 @@ export default function BookPageClient({ book }: { book: Book }) {
         </div>
       </div>
 
+      {extra}
       <Footer />
     </div>
   );

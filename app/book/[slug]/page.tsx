@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import type { Metadata } from 'next';
 import BookPageClient from '@/components/BookPageClient';
+import BookBreadcrumbs from '@/components/BookBreadcrumbs';
+import BookDetails, { type RelatedBook } from '@/components/BookDetails';
 import { SITE_URL, absoluteUrl, trimDescription } from '@/lib/seo';
 
 function getSupabase() {
@@ -57,6 +59,56 @@ function compact<T>(value: T): T {
   return value;
 }
 
+// Fields needed to decide which books are related to the current one
+interface RelatedCandidate {
+  slug: string;
+  title: string;
+  authors: string | null;
+  cover_photo: string | null;
+  tags: string[] | null;
+}
+
+function firstWords(title: string, count = 3): string {
+  return title.toLowerCase().split(/\s+/).filter(Boolean).slice(0, count).join(' ');
+}
+
+function firstAuthor(authors: string | null | undefined): string {
+  return (authors ?? '').split(',')[0]?.trim().toLowerCase() ?? '';
+}
+
+// Scores other books by series title (+5), first author (+3) and each shared tag (+1).
+// Keeps books with a score above 0, highest first, then by title; returns the top 4.
+function pickRelated(
+  book: { title: string; authors: string | null; tags: string[] | null },
+  candidates: RelatedCandidate[]
+): RelatedBook[] {
+  const bookSeries = firstWords(book.title);
+  const bookAuthor = firstAuthor(book.authors);
+  const bookTags = new Set(Array.isArray(book.tags) ? book.tags : []);
+
+  return candidates
+    .map((candidate) => {
+      let score = 0;
+      if (bookSeries && firstWords(candidate.title) === bookSeries) score += 5;
+      if (bookAuthor && firstAuthor(candidate.authors) === bookAuthor) score += 3;
+      if (Array.isArray(candidate.tags)) {
+        for (const tag of candidate.tags) {
+          if (bookTags.has(tag)) score += 1;
+        }
+      }
+      return { candidate, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.candidate.title.localeCompare(b.candidate.title))
+    .slice(0, 4)
+    .map(({ candidate }) => ({
+      slug: candidate.slug,
+      title: candidate.title,
+      authors: candidate.authors,
+      cover_photo: candidate.cover_photo,
+    }));
+}
+
 // Per-page <title>, <meta description>, canonical, and Open Graph / Twitter tags
 export async function generateMetadata(
   props: { params: Promise<{ slug: string }> }
@@ -105,6 +157,12 @@ export default async function BookPage(
     .single();
 
   if (!book) notFound();
+
+  const { data: candidates } = await getSupabase()
+    .from('books')
+    .select('slug, title, authors, cover_photo, tags')
+    .neq('slug', book.slug);
+  const related = pickRelated(book, (candidates ?? []) as RelatedCandidate[]);
 
   const url = `${SITE_URL}/book/${book.slug}`;
   const languageCode = book.translation_language
@@ -172,7 +230,11 @@ export default async function BookPage(
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <BookPageClient book={book} />
+      <BookPageClient
+        book={book}
+        breadcrumbs={<BookBreadcrumbs title={book.title} />}
+        extra={<BookDetails book={book} related={related} />}
+      />
     </>
   );
 }

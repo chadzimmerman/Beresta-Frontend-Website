@@ -6,11 +6,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import LanguageToggle from './LanguageToggle';
 import { CartContext } from './Providers';
+import { NAV_CATEGORIES } from '@/lib/categories';
 
-const categories = [
-  'Fiction', 'Non-Fiction', 'Fairy Tales', 'Translation',
-  'Japanese', 'Russian', 'Children', 'Poetry', 'Coloring',
-];
+const categories = NAV_CATEGORIES;
 
 const styles: { [key: string]: React.CSSProperties } = {
   header: { display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '20px', backgroundColor: '#fff' },

@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { MetadataRoute } from 'next';
+import { AUTHORS } from '@/lib/authors';
+import { RETIRED_CATEGORIES } from '@/lib/categories';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = createClient(
@@ -28,17 +30,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const categoryUrls = [...tags].sort().map((tag) => ({
-    url: `https://berestapress.com/category/${encodeURIComponent(tag)}`,
-    priority: 0.7,
-    changeFrequency: 'weekly' as const,
-  }));
+  const categoryUrls = [...tags]
+    .filter((tag) => !RETIRED_CATEGORIES.includes(tag))
+    .sort()
+    .map((tag) => ({
+      url: `https://berestapress.com/category/${encodeURIComponent(tag)}`,
+      priority: 0.7,
+      changeFrequency: 'weekly' as const,
+    }));
 
   return [
     { url: 'https://berestapress.com', priority: 1.0, changeFrequency: 'weekly' },
     { url: 'https://berestapress.com/books', priority: 0.9, changeFrequency: 'weekly' },
     { url: 'https://berestapress.com/about', priority: 0.8, changeFrequency: 'monthly' },
     { url: 'https://berestapress.com/faq', priority: 0.6, changeFrequency: 'monthly' },
+    ...AUTHORS.map((author) => ({
+      url: `https://berestapress.com/author/${author.slug}`,
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+    })),
     ...bookUrls,
     ...categoryUrls,
   ];
