@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inknut_Antiqua, Lora } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import Providers from '@/components/Providers';
+import { personId } from '@/lib/authors';
 import '@/styles/globals.css';
 import '@/styles/header.css';
 
@@ -45,6 +46,7 @@ const orgJsonLd = {
   logo: 'https://berestapress.com/assets/logo-site.png',
   description:
     'Independent literary publisher bringing rare and untranslated works into English — Japanese yokai and Slavic folklore, philosophy, history, fairy tales, and Orthodox Christian texts.',
+  founder: [{ '@id': personId('chad-zimmerman') }, { '@id': personId('svetlana-zimmerman') }],
 };
 
 const websiteJsonLd = {
