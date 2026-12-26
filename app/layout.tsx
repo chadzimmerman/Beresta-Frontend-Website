@@ -1,19 +1,35 @@
 import type { Metadata } from 'next';
+import { Inknut_Antiqua, Lora } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import Providers from '@/components/Providers';
 import '@/styles/globals.css';
 import '@/styles/header.css';
 
+// Fonts are self-hosted by next/font; the CSS reads them through these variables.
+const inknut = Inknut_Antiqua({
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inknut',
+});
+
+const lora = Lora({
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  subsets: ['latin', 'cyrillic'],
+  display: 'swap',
+  variable: '--font-lora',
+});
+
+// Canonical URLs are set per page. Each page sets its own, so none is inherited here.
 export const metadata: Metadata = {
   metadataBase: new URL('https://berestapress.com'),
   title: 'Beresta Press | Independent Literary Publisher of Eastern Thought & Folklore',
   description:
-    'Beresta Press (Beresta Literary Press) is an independent publisher bringing rare and untranslated works into English — Japanese yokai and Slavic folklore, philosophy, history, fairy tales, and Orthodox Christian texts. Purchase signed author copies directly or find our books on Amazon.',
-  alternates: { canonical: '/' },
+    'Beresta Press (Beresta Literary Press) is an independent publisher bringing rare and untranslated works into English: Japanese yokai and Slavic folklore, philosophy, history, fairy tales, and Orthodox Christian texts. Purchase signed author copies directly or find our books on Amazon.',
   openGraph: {
     siteName: 'Beresta Press',
     type: 'website',
-    url: 'https://berestapress.com',
   },
 };
 
@@ -51,14 +67,8 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inknut.variable} ${lora.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
-          rel="stylesheet"
-        />
         <link rel="icon" href="/assets/logo-site-letters.png" type="image/png" />
         <link rel="apple-touch-icon" href="/assets/logo-site-letters.png" />
         <script

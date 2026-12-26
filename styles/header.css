@@ -102,7 +102,7 @@
 .dropdown-item {
   color: black;
   font-size: 14px;
-  font-family: 'inknut antiqua', sans-serif;
+  font-family: var(--font-inknut), sans-serif;
   padding: 8px 15px;
   cursor: pointer;
   white-space: nowrap;
