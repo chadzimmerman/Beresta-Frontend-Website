@@ -103,5 +103,28 @@
         "bio": "Svetlana has been gifted with a natural talent for art and design since childhood, always drawn to notebooks and pens to express her creativity. A talented oil painter, her work carries the depth and warmth of the Russian artistic tradition. Her designs have been featured at the World Fair in Dubai, and her illustrations have graced the covers of bestselling books on Amazon. Her love for art and culture extends into translation and illustration of cultural works from her homeland and beyond, and through it all she continues to bridge worlds, bringing diverse stories and aesthetics to life.",
         "shortBio": "Svetlana is an oil painter and illustrator whose designs were shown at the World Fair in Dubai."
       }
+    },
+    "categoryPage": {
+        "title": "{{category}} Books"
+    },
+    "categoryNames": {
+        "fiction": "Fiction",
+        "nonFiction": "Non-Fiction",
+        "fairyTales": "Fairy Tales",
+        "translation": "Translation",
+        "japanese": "Japanese",
+        "russian": "Russian",
+        "children": "Children",
+        "coloring": "Coloring"
+    },
+    "categoryIntros": {
+        "fairyTales": "Russian fairy tales, translated into English for the first time. These are the stories Russian children grew up with before the Revolution: witches in the forest, clever peasants, talking animals and enchanted tsars, told with all their original strangeness and wonder.",
+        "children": "Books for young readers and the families who read with them. Here you will find classic Russian fairy tales in new English translations and coloring books that bring those tales to life on the page.",
+        "coloring": "Coloring books for children and adults, drawn by illustrator Svetlana Zimmerman. Color the yokai of Japanese folklore while you learn kana and kanji, or bring scenes from Russian folktales to life.",
+        "japanese": "Learn Japanese with the help of yokai, the monsters and spirits of Japanese folklore. Our books teach hiragana, katakana and kanji through memorable illustrations and a little bit of mischief, for learners of every age.",
+        "russian": "Works translated from Russian, many of them appearing in English for the first time. From pre-revolutionary fairy tales to Orthodox theology and nineteenth-century studies of the spirit world, these books open a door into Russian thought and culture.",
+        "translation": "Every book in this collection is a first English translation of a work that was previously unavailable to English readers. We translate directly from the original Russian, and some books include translator's notes where the culture or the language needs explaining.",
+        "nonFiction": "Theology, philosophy and history from the Russian tradition. These include the moral theology of St. Tikhon, the writings of Hieroschemamonk John Malinovsky, and nineteenth-century Russian studies of spirit-seeing and doppelgängers.",
+        "fiction": "Stories and story-driven books: Russian fairy tales in English translation and the yokai books, where the spirits of Japanese folklore teach you to read Japanese."
     }
 }
