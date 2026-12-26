@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import CategoryPageClient, { type CategoryBook } from '@/components/CategoryPageClient';
 import { categoryKey } from '@/lib/categories';
 import { SITE_URL, absoluteUrl, trimDescription } from '@/lib/seo';
@@ -93,6 +94,8 @@ export default async function CategoryPage(
   const key = categoryKey(category);
   const intro = englishIntro(key);
   const books = await getCategoryBooks(category);
+  // An empty category (a retired tag or a mistyped URL) is a 404, not a thin page
+  if (books.length === 0) notFound();
 
   const Category = capitalize(category);
   const url = `${SITE_URL}/category/${encodeURIComponent(category)}`;
