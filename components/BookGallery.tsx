@@ -22,9 +22,9 @@ interface BookGalleryProps {
 
 // Position-based labels, used for alt text and thumbnail tooltips.
 function labelFor(index: number, total: number, title: string) {
-  if (index === 0) return `${title} — front cover`;
-  if (index === 1 && total > 1) return `${title} — back cover`;
-  return `${title} — inside the book (${index - 1})`;
+  if (index === 0) return `${title}, front cover`;
+  if (index === 1 && total > 1) return `${title}, back cover`;
+  return `${title}, inside the book (${index - 1})`;
 }
 
 export default function BookGallery({ title, cover, gallery }: BookGalleryProps) {

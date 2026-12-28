@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 const MAX_ITEMS = 20;
 const MAX_QUANTITY = 99;
 
-// Invalid client input — distinguished from unexpected errors so we can 400 vs 500
+// Invalid client input, distinguished from unexpected errors so we can 400 vs 500
 class BadRequestError extends Error {}
 
 export async function POST(req: NextRequest) {
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   );
 
-  // Prices always come from the database — client-sent prices are never trusted
+  // Prices always come from the database; client-sent prices are never trusted
   const { data: books, error: dbError } = await supabase
     .from('books')
     .select('id, title, price, autographed_price, is_autographed_available, status, inventory')

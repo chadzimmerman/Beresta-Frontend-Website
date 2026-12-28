@@ -23,7 +23,7 @@ const faqSections: FAQSection[] = [
     items: [
       {
         question: 'Who signs the autographed copies?',
-        answer: 'All autographed copies sold directly through berestapress.com are personally signed by C. M. Zimmerman and Svetlana Zimmerman. For original works, both the author and illustrator sign. For translated works, the signatures are from our translation and illustration team — not the original historical authors.',
+        answer: 'All autographed copies sold directly through berestapress.com are personally signed by C. M. Zimmerman and Svetlana Zimmerman. For original works, both the author and illustrator sign. For translated works, the signatures are from our translation and illustration team, not the original historical authors.',
       },
       {
         question: 'For translated books, is the autograph from the original author?',
@@ -53,7 +53,7 @@ const faqSections: FAQSection[] = [
     items: [
       {
         question: 'What is the difference between buying on Amazon and buying directly?',
-        answer: 'Buying directly from our site supports us more as a small independent press — more of the sale goes directly to the creators. Direct purchases also give you the option of an autographed copy. Amazon is a great option if you prefer their checkout experience or want faster Prime shipping.',
+        answer: 'Buying directly from our site supports us more as a small independent press, since more of the sale goes directly to the creators. Direct purchases also give you the option of an autographed copy. Amazon is a great option if you prefer their checkout experience or want faster Prime shipping.',
       },
       {
         question: 'Why are some books only available on Amazon?',
@@ -75,7 +75,7 @@ const faqSections: FAQSection[] = [
     items: [
       {
         question: 'Do you offer bulk or wholesale pricing for bookstores and libraries?',
-        answer: (<>Yes — we welcome inquiries from bookstores, libraries, schools, and other institutions interested in carrying our titles. Please reach out to us at <a href="mailto:halftonellc@gmail.com" style={linkStyle}>halftonellc@gmail.com</a> with your organization name, the titles you're interested in, and the quantity you have in mind. We'll respond with pricing and terms.</>),
+        answer: (<>Yes, we welcome inquiries from bookstores, libraries, schools, and other institutions interested in carrying our titles. Please reach out to us at <a href="mailto:halftonellc@gmail.com" style={linkStyle}>halftonellc@gmail.com</a> with your organization name, the titles you're interested in, and the quantity you have in mind. We'll respond with pricing and terms.</>),
       },
       {
         question: 'Can I resell Beresta Literary Press books in my store?',

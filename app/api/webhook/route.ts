@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from: process.env.RESEND_FROM_EMAIL,
           to: 'halftonellc@gmail.com',
-          subject: 'Low Stock Alert — Beresta Literary Press',
+          subject: 'Low Stock Alert: Beresta Literary Press',
           text: `The following books are running low on inventory:\n\n${bookList}\n\nLog in to Supabase to reorder or update counts:\nhttps://supabase.com/dashboard`,
         }),
       });

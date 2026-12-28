@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-// schema.org Organization + WebSite — tells Google that "Beresta Press",
+// schema.org Organization + WebSite: tells Google that "Beresta Press",
 // "Beresta Literary Press", and berestapress.com are the same entity
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -45,7 +45,7 @@ const orgJsonLd = {
   url: 'https://berestapress.com',
   logo: 'https://berestapress.com/assets/logo-site.png',
   description:
-    'Independent literary publisher bringing rare and untranslated works into English — Japanese yokai and Slavic folklore, philosophy, history, fairy tales, and Orthodox Christian texts.',
+    'Independent literary publisher bringing rare and untranslated works into English: Japanese yokai and Slavic folklore, philosophy, history, fairy tales, and Orthodox Christian texts.',
   founder: [{ '@id': personId('chad-zimmerman') }, { '@id': personId('svetlana-zimmerman') }],
 };
 

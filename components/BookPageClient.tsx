@@ -164,7 +164,7 @@ export default function BookPageClient({
                   <p style={styles.lowStockBadge}>Only {book.inventory} left</p>
                 )}
                 {book.inventory === 0 && (
-                  <p style={styles.outOfStockBadge}>Out of Stock — available on Amazon</p>
+                  <p style={styles.outOfStockBadge}>Out of stock, available on Amazon</p>
                 )}
                 <div style={styles.buttonContainer}>
                   <a
