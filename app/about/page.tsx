@@ -27,7 +27,9 @@ export default function AboutPage() {
             <h3 className="about-section-title">{t('aboutUs.ourStoryTitle')}</h3>
             <p className="about-section-text">{t('aboutUs.description')}</p>
             <h3 className="about-section-title">{t('aboutUs.ourJourneyTitle')}</h3>
-            <p className="about-section-text">{t('aboutUs.ourJourney')}</p>
+            {t('aboutUs.ourJourney').split('\n\n').map((para: string, i: number) => (
+              <p key={i} className="about-section-text">{para}</p>
+            ))}
           </div>
           <section className="about-people-section" aria-labelledby="about-people-heading">
             <h3 id="about-people-heading" className="about-section-title">{t('aboutUs.peopleTitle')}</h3>
