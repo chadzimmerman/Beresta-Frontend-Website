@@ -126,7 +126,7 @@ export default function Header() {
                     }}
                   >
                     <span className="suggestion-title">{book.title}</span>
-                    <span className="suggestion-author"> — {book.authors}</span>
+                    <span className="suggestion-author">, {book.authors}</span>
                   </li>
                 ))}
               </ul>
